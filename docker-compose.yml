@@ -1,0 +1,7 @@
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    command: -H unix:///var/run/docker.sock
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
+    ports: ["9000:9000"]
+    restart: unless-stopped
