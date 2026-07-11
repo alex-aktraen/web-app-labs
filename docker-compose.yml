@@ -1,0 +1,6 @@
+services:
+  webgoat:
+    image: webgoat/webgoat:latest
+    environment: { WEBGOAT_HOST: 0.0.0.0, WEBWOLF_HOST: 0.0.0.0 }
+    ports: ["8080:8080"]
+    restart: unless-stopped
