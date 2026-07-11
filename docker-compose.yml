@@ -1,0 +1,6 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    environment: { WEBSOCKET_ENABLED: "true" }
+    ports: ["80:80"]
+    restart: unless-stopped
