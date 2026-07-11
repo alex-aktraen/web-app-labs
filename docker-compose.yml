@@ -1,0 +1,11 @@
+services:
+  db:
+    image: lscr.io/linuxserver/mariadb:latest
+    environment: { PUID: "1000", PGID: "1000", MYSQL_ROOT_PASSWORD: rootpw, MYSQL_DATABASE: bookstack, MYSQL_USER: bookstack, MYSQL_PASSWORD: bspw }
+    restart: unless-stopped
+  bookstack:
+    image: lscr.io/linuxserver/bookstack:latest
+    environment: { PUID: "1000", PGID: "1000", APP_URL: "http://localhost", DB_HOST: db, DB_PORT: "3306", DB_USER: bookstack, DB_PASS: bspw, DB_DATABASE: bookstack }
+    ports: ["80:80"]
+    depends_on: [db]
+    restart: unless-stopped
