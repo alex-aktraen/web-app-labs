@@ -1,0 +1,5 @@
+services:
+  bwapp:
+    image: raesene/bwapp:latest
+    ports: ["80:80"]
+    restart: unless-stopped
