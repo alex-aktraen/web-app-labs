@@ -1,0 +1,5 @@
+services:
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    ports: ["80:80"]
+    restart: unless-stopped
