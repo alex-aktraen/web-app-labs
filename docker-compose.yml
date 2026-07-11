@@ -1,6 +1,9 @@
 services:
   vaultwarden:
     image: vaultwarden/server:latest
-    environment: { WEBSOCKET_ENABLED: "true" }
+    environment: { ROCKET_PORT: "80" }
+    volumes: ["vw-data:/data"]
     ports: ["80:80"]
     restart: unless-stopped
+volumes:
+  vw-data:
