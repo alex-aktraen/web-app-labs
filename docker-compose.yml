@@ -1,0 +1,12 @@
+services:
+  db:
+    image: mariadb:10.11
+    command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
+    environment: { MYSQL_ROOT_PASSWORD: rootpw, MYSQL_DATABASE: nextcloud, MYSQL_USER: nextcloud, MYSQL_PASSWORD: ncpw }
+    restart: unless-stopped
+  app:
+    image: nextcloud:apache
+    environment: { MYSQL_HOST: db, MYSQL_DATABASE: nextcloud, MYSQL_USER: nextcloud, MYSQL_PASSWORD: ncpw, NEXTCLOUD_TRUSTED_DOMAINS: "*" }
+    ports: ["80:80"]
+    depends_on: [db]
+    restart: unless-stopped
