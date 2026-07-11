@@ -1,0 +1,11 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment: { MYSQL_ROOT_PASSWORD: mutillidae }
+    restart: unless-stopped
+  www:
+    image: webpwnized/mutillidae:www
+    environment: { DB_HOST: db, DB_PORT: "3306" }
+    ports: ["80:80"]
+    depends_on: [db]
+    restart: unless-stopped
